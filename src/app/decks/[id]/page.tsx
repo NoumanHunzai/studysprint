@@ -11,6 +11,7 @@ import {
   sectionHeading,
 } from "@/app/ui";
 import { AddCardForm } from "./add-card-form";
+import { DeleteDeckButton } from "./delete-deck-button";
 
 // The whole page depends on the deck lookup, so there is no useful static
 // shell: let navigation wait for the request-time render. An unknown id
@@ -77,6 +78,11 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
             ))}
           </ul>
         )}
+      </section>
+
+      <section className="flex flex-col gap-4 border-t-2 border-line pt-8">
+        <h2 className={sectionHeading}>Delete this deck</h2>
+        <DeleteDeckButton deckId={deck.id} />
       </section>
     </main>
   );

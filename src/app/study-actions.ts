@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { getCardBox, updateCardBox } from "@/lib/cards";
-import { isUuid } from "@/lib/decks";
+import { isUuid } from "@/lib/ids";
 import { nextBox } from "@/lib/leitner";
 
 /**

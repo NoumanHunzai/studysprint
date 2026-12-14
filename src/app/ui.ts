@@ -14,6 +14,9 @@ export const primaryButton = `${buttonBase} bg-accent text-white hover:bg-accent
 /** Secondary action: ink outline on the page background. */
 export const secondaryButton = `${buttonBase} border-2 border-ink bg-card text-ink hover:bg-ink/5 disabled:cursor-wait disabled:opacity-70`;
 
+/** Destructive action: the secondary shape, in the danger colour. */
+export const dangerButton = `${buttonBase} border-2 border-danger bg-card text-danger hover:bg-danger/5 disabled:cursor-wait disabled:opacity-70`;
+
 /** A button that cannot be used yet: flat, dashed and muted. */
 export const disabledButton = `${buttonBase} cursor-not-allowed border-2 border-dashed border-line bg-transparent text-ink-muted`;
 

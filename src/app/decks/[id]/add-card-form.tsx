@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { createCard, type CreateCardState } from "@/app/card-actions";
+import { errorText, field, label, primaryButton } from "@/app/ui";
 
 const initialState: CreateCardState = { front: "", back: "" };
 
@@ -11,14 +12,14 @@ export function AddCardForm({ deckId }: { deckId: string }) {
   return (
     // React resets the form after the action; the inputs then fall back to
     // defaultValue, which holds the typed values on error and "" on success.
-    <form action={formAction} noValidate className="flex flex-col gap-3">
+    <form action={formAction} noValidate className="flex flex-col gap-4">
       <input type="hidden" name="deckId" value={deckId} />
       <Field name="front" label="Front" value={state.front} error={state.errors?.front} />
       <Field name="back" label="Back" value={state.back} error={state.errors?.back} />
       <button
         type="submit"
         disabled={pending}
-        className="self-start rounded bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+        className={`${primaryButton} sm:self-start`}
       >
         {pending ? "Saving…" : "Add card"}
       </button>
@@ -33,14 +34,14 @@ type FieldProps = {
   error?: string;
 };
 
-function Field({ name, label, value, error }: FieldProps) {
+function Field({ name, label: text, value, error }: FieldProps) {
   const id = `card-${name}`;
   const errorId = `${id}-error`;
 
   return (
-    <div className="flex flex-col gap-1">
-      <label htmlFor={id} className="text-sm font-medium">
-        {label}
+    <div className="flex flex-col gap-1.5">
+      <label htmlFor={id} className={label}>
+        {text}
       </label>
       <textarea
         id={id}
@@ -49,10 +50,10 @@ function Field({ name, label, value, error }: FieldProps) {
         defaultValue={value}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
-        className="rounded border border-gray-300 px-3 py-2"
+        className={`${field} resize-y font-serif`}
       />
       {error && (
-        <p id={errorId} role="alert" className="text-sm text-red-600">
+        <p id={errorId} role="alert" className={errorText}>
           {error}
         </p>
       )}

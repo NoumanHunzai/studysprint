@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { answerCard } from "@/app/study-actions";
+import { primaryButton, secondaryButton, textLink } from "@/app/ui";
+import { FlipCard } from "./flip-card";
 
 export type StudyCard = { id: string; front: string; back: string };
 
 type Props = { cards: StudyCard[]; deckHref: string };
 
-const button =
-  "rounded px-4 py-2 font-medium text-white disabled:opacity-50";
+const bigButton = "min-h-14 w-full text-lg";
 
 export function StudySession({ cards, deckHref }: Props) {
   // The queue is fixed when the session starts. Each answer revalidates this
@@ -43,19 +44,19 @@ export function StudySession({ cards, deckHref }: Props) {
 
   if (position >= queue.length) {
     return (
-      <section className="flex flex-col gap-4">
-        <p className="text-xl font-semibold">
+      <section className="index-card flex flex-col gap-6 rounded-2xl border-2 border-line px-5 pb-6 sm:px-8">
+        <p className="font-serif text-2xl leading-8 font-semibold">
           {correctCount} correct, {wrongCount} wrong
         </p>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
           <button
             type="button"
             onClick={studyAgain}
-            className={`${button} bg-blue-600 hover:bg-blue-700`}
+            className={primaryButton}
           >
             Study again
           </button>
-          <Link href={deckHref} className="text-blue-600 hover:underline">
+          <Link href={deckHref} className={`${textLink} self-center`}>
             Back to deck
           </Link>
         </div>
@@ -67,30 +68,36 @@ export function StudySession({ cards, deckHref }: Props) {
 
   return (
     <section className="flex flex-col gap-4">
-      <p className="text-sm text-gray-500">
+      <p className="text-sm text-ink-muted" aria-live="polite">
         Card {position + 1} of {queue.length}
       </p>
-      <div className="flex flex-col gap-3 rounded border border-gray-300 px-4 py-6">
-        <p className="text-lg font-medium break-words">{card.front}</p>
-        {revealed && <p className="text-gray-600 break-words">{card.back}</p>}
-      </div>
+
+      {/* Keyed by card, so each new card starts front-up without turning. */}
+      <FlipCard
+        key={card.id}
+        front={card.front}
+        back={card.back}
+        revealed={revealed}
+      />
 
       {revealed ? (
-        <div className="flex gap-3">
+        <div className="grid grid-cols-2 gap-3">
           <button
             type="button"
             disabled={saving}
             onClick={() => answer(true)}
-            className={`${button} bg-green-600 hover:bg-green-700`}
+            className={`${primaryButton} ${bigButton}`}
           >
+            <CheckIcon />
             Got it
           </button>
           <button
             type="button"
             disabled={saving}
             onClick={() => answer(false)}
-            className={`${button} bg-red-600 hover:bg-red-700`}
+            className={`${secondaryButton} ${bigButton}`}
           >
+            <RetryIcon />
             Missed it
           </button>
         </div>
@@ -98,11 +105,42 @@ export function StudySession({ cards, deckHref }: Props) {
         <button
           type="button"
           onClick={() => setRevealed(true)}
-          className={`${button} self-start bg-blue-600 hover:bg-blue-700`}
+          className={`${primaryButton} ${bigButton}`}
         >
           Show answer
         </button>
       )}
     </section>
+  );
+}
+
+const iconProps = {
+  "aria-hidden": true,
+  width: 20,
+  height: 20,
+  viewBox: "0 0 20 20",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 2.5,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+} as const;
+
+/** A tick: the card moves up a box. */
+function CheckIcon() {
+  return (
+    <svg {...iconProps}>
+      <path d="M4 10.5l4 4 8-9" />
+    </svg>
+  );
+}
+
+/** A loop back: the card returns to box 1. */
+function RetryIcon() {
+  return (
+    <svg {...iconProps}>
+      <path d="M4 4v4.5h4.5" />
+      <path d="M4.6 8.5A6.5 6.5 0 1 1 5 13.5" />
+    </svg>
   );
 }

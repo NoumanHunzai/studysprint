@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { listCards } from "@/lib/cards";
 import { getDeck } from "@/lib/decks";
 import { sortForStudy } from "@/lib/leitner";
+import { backLink, emptyState, textLink } from "@/app/ui";
 import { StudySession } from "./study-session";
 
 // Like the deck page: everything depends on the deck lookup, so render at
@@ -20,16 +21,22 @@ export default async function StudyPage({
   const deckHref = `/decks/${deck.id}`;
 
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-col gap-6 p-6">
-      <Link href={deckHref} className="text-sm text-blue-600 hover:underline">
-        ← Back to deck
-      </Link>
-      <h1 className="text-3xl font-bold break-all">Study: {deck.name}</h1>
+    // Tighter than the other pages, so the card and both answer buttons fit
+    // on a phone screen without scrolling.
+    <main className="mx-auto flex w-full max-w-xl flex-col gap-5 px-4 pt-5 pb-8 sm:gap-8 sm:px-6 sm:pt-14">
+      <header className="flex flex-col gap-2">
+        <Link href={deckHref} className={backLink}>
+          ← Back to deck
+        </Link>
+        <h1 className="text-xl font-bold break-all sm:text-2xl">
+          Study: {deck.name}
+        </h1>
+      </header>
 
       {cards.length === 0 ? (
-        <div className="flex flex-col gap-2">
-          <p className="text-gray-500">Add cards first</p>
-          <Link href={deckHref} className="text-blue-600 hover:underline">
+        <div className={`${emptyState} flex flex-col items-center gap-3`}>
+          <p>Add cards first</p>
+          <Link href={deckHref} className={textLink}>
             Go to the deck page
           </Link>
         </div>

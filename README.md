@@ -4,7 +4,7 @@ A tiny flashcard app: create decks, add cards (question on the front, answer on 
 
 - PRD: [docs/specs/studysprint-mvp/spec.md](docs/specs/studysprint-mvp/spec.md)
 - Tickets: [docs/specs/studysprint-mvp/issues/](docs/specs/studysprint-mvp/issues/)
-- Live URL: _add after the first Vercel deploy_
+- Live URL: https://studysprint-lemon.vercel.app/
 
 ## Stack
 Next.js (App Router, TypeScript), Tailwind, Supabase Postgres, Vitest. Deployed on Vercel.

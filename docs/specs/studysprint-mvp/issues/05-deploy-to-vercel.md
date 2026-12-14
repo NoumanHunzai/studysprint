@@ -6,7 +6,7 @@ Spec: `docs/specs/studysprint-mvp/spec.md` (acceptance criteria 36–38).
 
 **Blocked by:** 01 (App skeleton, create a deck, list decks). It does not depend on 02, 03 or 04.
 
-**Status:** ready-for-human
+**Status:** done
 
 This ticket needs the Vercel account and the Supabase secret key, so a human does the dashboard steps. An agent can do the checks.
 

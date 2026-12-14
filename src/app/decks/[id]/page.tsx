@@ -23,6 +23,24 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
       </Link>
       <h1 className="text-3xl font-bold break-all">{deck.name}</h1>
 
+      {cards.length === 0 ? (
+        <button
+          type="button"
+          disabled
+          title="Add cards first"
+          className="self-start rounded bg-blue-600 px-4 py-2 font-medium text-white opacity-50"
+        >
+          Study
+        </button>
+      ) : (
+        <Link
+          href={`/decks/${deck.id}/study`}
+          className="self-start rounded bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700"
+        >
+          Study
+        </Link>
+      )}
+
       <section className="flex flex-col gap-3">
         <h2 className="text-xl font-semibold">Add a card</h2>
         <AddCardForm deckId={deck.id} />

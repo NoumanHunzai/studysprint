@@ -23,3 +23,31 @@ export function validateDeck(input: {
   }
   return { ok: true, values: { name } };
 }
+
+export const CARD_FIELD_MAX = 200;
+
+export type CardInput = { front: string; back: string };
+
+/** The error for one already-trimmed card field, or undefined when valid. */
+function checkCardField(label: string, value: string): string | undefined {
+  if (value === "") return `${label} is required`;
+  // Count code points, like Postgres char_length, not UTF-16 units.
+  if ([...value].length > CARD_FIELD_MAX) {
+    return `${label} must be ${CARD_FIELD_MAX} characters or fewer`;
+  }
+  return undefined;
+}
+
+export function validateCard(input: CardInput): Validation<CardInput> {
+  const front = input.front.trim();
+  const back = input.back.trim();
+
+  const errors: Partial<Record<keyof CardInput, string>> = {};
+  const frontError = checkCardField("Front", front);
+  const backError = checkCardField("Back", back);
+  if (frontError) errors.front = frontError;
+  if (backError) errors.back = backError;
+
+  if (errors.front || errors.back) return { ok: false, errors };
+  return { ok: true, values: { front, back } };
+}

@@ -40,6 +40,10 @@ export const errorText = "text-sm font-bold text-danger";
 /** Section heading inside a page. */
 export const sectionHeading = "text-lg font-bold";
 
+/** One tile in the row of Leitner box counts on the deck page. */
+export const boxCountTile =
+  "flex min-w-0 flex-col items-center gap-0.5 rounded-lg border-2 border-line bg-card px-1 py-2 sm:py-3";
+
 /** Shown when a list or page has nothing in it yet. */
 export const emptyState =
   "rounded-lg border-2 border-dashed border-line px-4 py-8 text-center text-ink-muted";

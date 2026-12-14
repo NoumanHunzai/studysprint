@@ -9,6 +9,23 @@ export function nextBox(box: number, correct: boolean): number {
   return Math.min(box + 1, MAX_BOX);
 }
 
+export type Box = 1 | 2 | 3 | 4 | 5;
+
+/** Every box, in order. */
+export const BOXES: readonly Box[] = [1, 2, 3, 4, 5];
+
+/** How many cards sit in each box. Always has all five boxes. */
+export type CountsByBox = Record<Box, number>;
+
+/** Boxes outside 1–5 (which the schema forbids) are ignored. */
+export function countByBox(cards: readonly { box: number }[]): CountsByBox {
+  const counts = Object.fromEntries(BOXES.map((b) => [b, 0])) as CountsByBox;
+  for (const { box } of cards) {
+    if (box in counts) counts[box as Box] += 1;
+  }
+  return counts;
+}
+
 /**
  * A new array in study order: box ascending, then oldest first.
  * `createdAt` is an ISO timestamp. The input is not mutated.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nextBox, sortForStudy } from "./leitner";
+import { countByBox, nextBox, sortForStudy } from "./leitner";
 
 type TestCard = { id: string; box: number; createdAt: string };
 
@@ -92,5 +92,27 @@ describe("nextBox", () => {
 
   it.each([1, 2, 3, 4, 5])("sends a wrong card from box %i to box 1", (box) => {
     expect(nextBox(box, false)).toBe(1);
+  });
+});
+
+describe("countByBox", () => {
+  it("returns all five boxes at 0 for an empty list", () => {
+    expect(countByBox([])).toEqual({ 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 });
+  });
+
+  it("counts cards in boxes 1, 1, 3, 5", () => {
+    const cards = [{ box: 1 }, { box: 1 }, { box: 3 }, { box: 5 }];
+    expect(countByBox(cards)).toEqual({ 1: 2, 2: 0, 3: 1, 4: 0, 5: 1 });
+  });
+
+  it("always returns all five boxes, even when every card is in one box", () => {
+    const counts = countByBox([{ box: 4 }, { box: 4 }]);
+    expect(Object.keys(counts)).toEqual(["1", "2", "3", "4", "5"]);
+    expect(counts).toEqual({ 1: 0, 2: 0, 3: 0, 4: 2, 5: 0 });
+  });
+
+  it("ignores boxes outside 1 to 5 rather than adding extra keys", () => {
+    const counts = countByBox([{ box: 0 }, { box: 6 }, { box: 2 }]);
+    expect(counts).toEqual({ 1: 0, 2: 1, 3: 0, 4: 0, 5: 0 });
   });
 });

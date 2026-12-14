@@ -11,6 +11,7 @@ import {
   sectionHeading,
 } from "@/app/ui";
 import { AddCardForm } from "./add-card-form";
+import { BoxCounts } from "./box-counts";
 import { DeleteDeckButton } from "./delete-deck-button";
 
 // The whole page depends on the deck lookup, so there is no useful static
@@ -50,6 +51,9 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
           </Link>
         )}
       </header>
+
+      {/* Recomputed on every render; answerCard revalidates this page. */}
+      <BoxCounts cards={cards} />
 
       <section className="flex flex-col gap-4 rounded-xl border-2 border-line bg-card p-4 sm:p-6">
         <h2 className={sectionHeading}>Add a card</h2>

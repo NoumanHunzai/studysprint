@@ -1,36 +1,21 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# StudySprint
 
-## Getting Started
+A tiny flashcard app: create decks, add cards (question on the front, answer on the back), and study them with Leitner boxes.
 
-First, run the development server:
+- PRD: [docs/specs/studysprint-mvp/spec.md](docs/specs/studysprint-mvp/spec.md)
+- Tickets: [docs/specs/studysprint-mvp/issues/](docs/specs/studysprint-mvp/issues/)
+- Live URL: _add after the first Vercel deploy_
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Stack
+Next.js (App Router, TypeScript), Tailwind, Supabase Postgres, Vitest. Deployed on Vercel.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run locally
+1. Run `supabase/schema.sql` in the Supabase SQL editor.
+2. Copy `.env.example` to `.env.local` and fill in `SUPABASE_URL` and `SUPABASE_SECRET_KEY`.
+3. `npm install`, then `npm run dev` and open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Commands
+`npm run dev` | `npm test` | `npm run lint` | `npm run build`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Leitner rules
+Boxes 1–5. A correct answer moves a card up one box (box 5 stays 5); a wrong answer sends it to box 1. A session shows every card once, lowest box first, oldest first within a box.

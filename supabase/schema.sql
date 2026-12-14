@@ -25,3 +25,7 @@ create index cards_deck_id_idx on cards (deck_id);
 -- No policies: only the server, using the secret key, can read or write.
 alter table decks enable row level security;
 alter table cards enable row level security;
+
+-- Newer Supabase projects don't grant API roles access to new tables.
+-- Grant only the server's role; anon and authenticated stay locked out.
+grant select, insert, update, delete on table public.decks, public.cards to service_role;
